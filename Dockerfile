@@ -15,6 +15,12 @@ RUN apt-get update && apt-get install -y -q --no-install-recommends \
     inotify-tools \
     # To enable compression in imap
     arj bzip2 cabextract cpio file gzip nomarch pax unzip zip \
+ # clamav-base 1.4.6 creates its user as a locked system account
+ # (sysusers.d "u!"), which also sets it to expire on 1970-01-02. cron, like
+ # su, checks the account through PAM and refuses an expired one, so the
+ # hourly clamav-unofficial-sigs update is refused. Clear the expiry; the
+ # password stays locked.
+ && usermod -e '' clamav \
  && rm -rf /var/spool/postfix \
  && ln -s /var/mail/postfix/spool /var/spool/postfix \
  && apt-get autoremove -y \
