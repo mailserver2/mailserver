@@ -784,6 +784,14 @@ load 'test_helper/bats-assert/load'
   assert_success
 }
 
+# cron checks the account through PAM and refuses an expired one. clamav-base
+# 1.4.6 creates clamav already expired (see the Dockerfile).
+@test "checking clamav-unofficial-sigs: the clamav account does not expire" {
+  run docker exec mailserver_default chage -l clamav
+  assert_success
+  assert_output --regexp 'Account expires[[:space:]]*: never'
+}
+
 # The update runs as clamav, at startup and from cron, and reads the copy of
 # user.conf that setup makes. The suite's user.conf is readable by its owner
 # only, as an administrator's may be.
