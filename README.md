@@ -1237,21 +1237,15 @@ docker exec -ti mailserver cat /var/log/mail.err
 
 ### Clearing the rspamd hyperscan cache after an rspamd upgrade
 
-Do this once, on an existing installation, when the image you are upgrading to
-ships a different version of rspamd than the one you were running. That is the
-case when moving to the Debian 13 image (rspamd 4.1.5) from `1.1.24` or earlier
-(rspamd 4.1.0), and it will be the case again at the next rspamd version change.
-A new installation does not need it. You can check which version an image has
-before and after the upgrade with:
-
-```
-docker compose exec mailserver rspamd --version
-```
+Do this once, on an existing installation, if rspamd logs the errors shown below
+after an upgrade. Moving to the Debian 13 image (rspamd 4.1.5) from `1.1.24` or
+earlier (rspamd 4.1.0) causes them. The later rspamd upgrades, to 4.2.2 and to
+4.3.1, did not. A new installation does not need it.
 
 Rspamd compiles its regular expressions into hyperscan databases and caches them
 under `/var/mail/rspamd`, which is a persistent volume. The cache files are named
-after the patterns they hold and carry no engine version, so the new rspamd finds
-the files the old one wrote, cannot deserialise them, and falls back to its
+after the patterns they hold and carry no engine version, so a new rspamd finds
+the files the old one wrote. If it cannot deserialise them, it falls back to its
 slower matcher. It does not replace them either: a failed load stops the
 multipattern from being recompiled, so the stale files survive every restart.
 
