@@ -23,10 +23,10 @@ s6-svc -u /services/unbound  && [ "$DISABLE_DNS_RESOLVER" = true ] || s6-svwait 
 # started without a database.
 if [ "$DISABLE_DNS_RESOLVER" != true ]; then
   for _ in {1..150}; do
-    nc -z 127.0.0.1 53 && break
+    nc -z 127.0.0.1 53 2>/dev/null && break
     sleep 0.2
   done
-  nc -z 127.0.0.1 53 || logger -p mail.warn "s6-supervise : unbound is not answering after 30 seconds, starting the other services anyway"
+  nc -z 127.0.0.1 53 2>/dev/null || logger -p mail.warn "s6-supervise : unbound is not answering after 30 seconds, starting the other services anyway"
 fi
 
 s6-svc -u /services/postfix  && s6-svwait -u /services/postfix
