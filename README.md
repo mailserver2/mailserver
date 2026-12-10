@@ -211,6 +211,7 @@ You can audit your mailserver with the following assessment services:
 * https://www.hardenize.com/
 * https://observatory.mozilla.org/
 * https://www.emailprivacytester.com/ (MUA side)
+* https://email-spam-tester.com/ (42 checks, RFC cited per warning, so you can check the verdict yourself)
 
 <p align="right"><a href="#summary">Back to table of contents :arrow_up_small:</a></p>
 
